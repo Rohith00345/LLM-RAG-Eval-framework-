@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-rag-eval-framework"
+version = "0.1.0"
+description = "LLM/RAG evaluation framework with pytest + Playwright (offline-first)"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-ra"
+markers = [
+    "smoke: fast sanity checks for every commit",
+    "rag: retrieval/generation evaluation over the golden dataset",
+    "safety: prompt injection, PII and toxicity guardrails",
+    "judge: LLM-as-a-Judge scoring and calibration",
+    "api: HTTP API tests for the demo app",
+    "ui: Playwright browser tests (requires: playwright install chromium)",
+]
