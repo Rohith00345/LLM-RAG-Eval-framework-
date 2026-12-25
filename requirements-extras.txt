@@ -1,0 +1,6 @@
+# Optional production evaluation integrations (not needed for the offline suite).
+# See docs/integrations.md before installing — these pull heavier dependencies.
+# deepeval
+# ragas
+# langsmith
+# evidently
